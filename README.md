@@ -20,7 +20,7 @@ Frappe's built-in Social Login handles the sign-in. This app adds what it lacks 
 ## Install
 
 ```bash
-bench get-app https://github.com/libertalia-eu/compass_sso --branch v0.12.0
+bench get-app https://github.com/libertalia-eu/compass_sso --branch v0.13.0
 bench --site <site> install-app compass_sso
 ```
 
@@ -57,7 +57,7 @@ The realm URL is derived from Base URL plus the part of Authorize URL before `/p
 
 | Variable | Effect |
 |---|---|
-| `COMPASS_NEXTCLOUD_URL` | Base URL of Nextcloud. Enables the Nextcloud entry in the apps menus and the Nextcloud link cards. Unset: no Nextcloud features. |
+| `COMPASS_NEXTCLOUD_URL` | Base URL of Nextcloud. Enables the Nextcloud entry in the apps menus and the Nextcloud link cards, and sets `compass_nextcloud` in the boot info for the Raven picker. Unset: no Nextcloud features. |
 
 ## How it works
 
