@@ -1,9 +1,29 @@
 """Unit tests for the pure parts of the Nextcloud references (COMPASS REQ-047). No Frappe site needed: python -m unittest."""
 import unittest
 
-from compass_sso.nextcloud import is_nextcloud_url, is_resolved, parse_entries, title_of, visible_providers
+import os
+from unittest import mock
+
+from compass_sso.nextcloud import extend_bootinfo, is_nextcloud_url, is_resolved, parse_entries, title_of, visible_providers
 
 BASE = "https://cloud.libertalia.localhost"
+
+
+class BootInfoTest(unittest.TestCase):
+	"""Raven shows its Nextcloud picker only on a site with Nextcloud (COMPASS REQ-109)."""
+
+	def boot_with(self, url):
+		bootinfo = {}
+		with mock.patch.dict(os.environ, {} if url is None else {"COMPASS_NEXTCLOUD_URL": url}, clear=True):
+			extend_bootinfo(bootinfo)
+		return bootinfo
+
+	def test_a_site_with_nextcloud_says_so(self):
+		self.assertEqual(self.boot_with(BASE), {"compass_nextcloud": True})
+
+	def test_a_site_without_nextcloud_says_so(self):
+		self.assertEqual(self.boot_with(None), {"compass_nextcloud": False})
+		self.assertEqual(self.boot_with(" "), {"compass_nextcloud": False})
 
 
 class VisibleProvidersTest(unittest.TestCase):

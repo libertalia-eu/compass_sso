@@ -22,6 +22,8 @@ add_to_apps_screen = desk_entry() + nextcloud_entry(os.environ.get("COMPASS_NEXT
 # A Nextcloud Reference is readable only for a user whom Nextcloud itself lets open the object (REQ-047).
 has_permission = {"Nextcloud Reference": "compass_sso.nextcloud.reference_has_permission"}
 raven_document_link_override = "compass_sso.nextcloud.document_link"
+# Raven offers its Nextcloud picker only when the site has Nextcloud (COMPASS REQ-109).
+extend_bootinfo = "compass_sso.nextcloud.extend_bootinfo"
 
 # The Keycloak group names a Role Profile; the profiles and the two roles only COMPASS knows come with the app (REQ-102).
 on_social_login = ["compass_sso.profiles.on_social_login"]

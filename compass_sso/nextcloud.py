@@ -33,6 +33,11 @@ def base_url() -> str:
 	return url
 
 
+def extend_bootinfo(bootinfo) -> None:
+	"""Hook `extend_bootinfo`: `compass_nextcloud` tells the Raven picker whether this site has Nextcloud (COMPASS REQ-109)."""
+	bootinfo["compass_nextcloud"] = bool((os.environ.get("COMPASS_NEXTCLOUD_URL") or "").strip())
+
+
 def is_nextcloud_url(url: str, base: str) -> bool:
 	"""Same scheme and host as Nextcloud: Nextcloud itself resolves any URL it is given, so a foreign one must never reach it."""
 	given, own = urlsplit(url), urlsplit(base)
