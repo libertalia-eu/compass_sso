@@ -2,7 +2,7 @@ import json
 import unittest
 from pathlib import Path
 
-from compass_sso.profiles import profile_names
+from compass_sso.profiles import profile_names, usable_profiles
 
 EXISTING = {"CRM Nutzer", "CRM Admin"}
 FIXTURES = Path(__file__).parent.parent / "compass_sso" / "fixtures"
@@ -24,3 +24,7 @@ class TestProfiles(unittest.TestCase):
 		for profile in json.loads((FIXTURES / "role_profile.json").read_text()):
 			roles = {row["role"] for row in profile["roles"]}
 			self.assertFalse(roles & {"System Manager", "Script Manager"}, profile["name"])
+
+	def test_profile_of_a_missing_app_is_not_usable(self):
+		profiles = {"CRM Admin": {"Sales User", "Sales Manager"}, "Helpdesk Admin": {"Agent", "Agent Manager"}, "Empty": set()}
+		self.assertEqual(usable_profiles(profiles, {"Sales User", "Sales Manager", "Raven User"}), {"CRM Admin", "Empty"})
