@@ -27,9 +27,11 @@ def on_social_login(user: str, provider: str, claims: dict) -> None:
 	# a token without the claim `groups` (an old client) changes nothing
 	if provider != keycloak.PROVIDER or not isinstance(claims.get("groups"), list):
 		return
-	profile_roles: dict[str, set[str]] = {name: set() for name in frappe.get_all("Role Profile", pluck="name")}
-	for row in frappe.get_all("Has Role", filters={"parenttype": "Role Profile"}, fields=["parent", "role"]):
-		profile_roles.setdefault(row.parent, set()).add(row.role)
+	# the roles as User.populate_role_profile_roles reads them, so the check sees what the save will add
+	profile_roles = {
+		name: {row.role for row in frappe.get_cached_doc("Role Profile", name).roles}
+		for name in frappe.get_all("Role Profile", pluck="name")
+	}
 	names = profile_names(claims, usable_profiles(profile_roles, set(frappe.get_all("Role", pluck="name"))))
 	account = frappe.get_doc("User", user)
 	account.flags.ignore_permissions = True
