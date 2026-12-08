@@ -9,6 +9,12 @@ def profile_names(claims: dict, existing: set[str]) -> list[str]:
 	return [group for group in groups if group in existing]
 
 
+def usable_profiles(profile_roles: dict[str, set[str]], roles: set[str]) -> set[str]:
+	"""The role profiles whose roles all exist on this site. A profile of an app the site does not have (Helpdesk Admin without
+	Helpdesk) would stop the sign-in, because the user could not be saved with its missing roles (COMPASS REQ-113)."""
+	return {name for name, needed in profile_roles.items() if needed <= roles}
+
+
 def on_social_login(user: str, provider: str, claims: dict) -> None:
 	"""Hook `on_social_login`: set the role profiles of `user` to the ones the groups name.
 
@@ -21,7 +27,10 @@ def on_social_login(user: str, provider: str, claims: dict) -> None:
 	# a token without the claim `groups` (an old client) changes nothing
 	if provider != keycloak.PROVIDER or not isinstance(claims.get("groups"), list):
 		return
-	names = profile_names(claims, set(frappe.get_all("Role Profile", pluck="name")))
+	profile_roles: dict[str, set[str]] = {name: set() for name in frappe.get_all("Role Profile", pluck="name")}
+	for row in frappe.get_all("Has Role", filters={"parenttype": "Role Profile"}, fields=["parent", "role"]):
+		profile_roles.setdefault(row.parent, set()).add(row.role)
+	names = profile_names(claims, usable_profiles(profile_roles, set(frappe.get_all("Role", pluck="name"))))
 	account = frappe.get_doc("User", user)
 	account.flags.ignore_permissions = True
 	account.set("role_profiles", [{"role_profile": name} for name in names])
