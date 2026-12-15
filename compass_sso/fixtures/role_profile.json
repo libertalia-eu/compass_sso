@@ -90,6 +90,79 @@
 	},
 	{
 		"doctype": "Role Profile",
+		"name": "ERPNext Nutzer",
+		"role_profile": "ERPNext Nutzer",
+		"roles": [
+			{
+				"role": "Accounts User"
+			},
+			{
+				"role": "Sales User"
+			},
+			{
+				"role": "Purchase User"
+			},
+			{
+				"role": "Stock User"
+			}
+		]
+	},
+	{
+		"doctype": "Role Profile",
+		"name": "ERPNext Admin",
+		"role_profile": "ERPNext Admin",
+		"roles": [
+			{
+				"role": "Accounts User"
+			},
+			{
+				"role": "Sales User"
+			},
+			{
+				"role": "Purchase User"
+			},
+			{
+				"role": "Stock User"
+			},
+			{
+				"role": "Accounts Manager"
+			},
+			{
+				"role": "Sales Manager"
+			},
+			{
+				"role": "Purchase Manager"
+			},
+			{
+				"role": "Stock Manager"
+			}
+		]
+	},
+	{
+		"doctype": "Role Profile",
+		"name": "HR Nutzer",
+		"role_profile": "HR Nutzer",
+		"roles": [
+			{
+				"role": "HR User"
+			}
+		]
+	},
+	{
+		"doctype": "Role Profile",
+		"name": "HR Admin",
+		"role_profile": "HR Admin",
+		"roles": [
+			{
+				"role": "HR User"
+			},
+			{
+				"role": "HR Manager"
+			}
+		]
+	},
+	{
+		"doctype": "Role Profile",
 		"name": "Company Admin",
 		"role_profile": "Company Admin",
 		"roles": [
