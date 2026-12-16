@@ -90,8 +90,8 @@
 	},
 	{
 		"doctype": "Role Profile",
-		"name": "ERPNext Nutzer",
-		"role_profile": "ERPNext Nutzer",
+		"name": "ERPNext User",
+		"role_profile": "ERPNext User",
 		"roles": [
 			{
 				"role": "Accounts User"
@@ -140,8 +140,8 @@
 	},
 	{
 		"doctype": "Role Profile",
-		"name": "HR Nutzer",
-		"role_profile": "HR Nutzer",
+		"name": "HR User",
+		"role_profile": "HR User",
 		"roles": [
 			{
 				"role": "HR User"
