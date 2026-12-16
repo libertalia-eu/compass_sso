@@ -2,6 +2,7 @@
 	{
 		"doctype": "Role Profile",
 		"name": "CRM Nutzer",
+		"modified": "2026-12-16 18:00:00.000000",
 		"role_profile": "CRM Nutzer",
 		"roles": [
 			{
@@ -12,6 +13,7 @@
 	{
 		"doctype": "Role Profile",
 		"name": "CRM Admin",
+		"modified": "2026-12-16 18:00:00.000000",
 		"role_profile": "CRM Admin",
 		"roles": [
 			{
@@ -25,6 +27,7 @@
 	{
 		"doctype": "Role Profile",
 		"name": "Helpdesk Nutzer",
+		"modified": "2026-12-16 18:00:00.000000",
 		"role_profile": "Helpdesk Nutzer",
 		"roles": [
 			{
@@ -35,6 +38,7 @@
 	{
 		"doctype": "Role Profile",
 		"name": "Helpdesk Admin",
+		"modified": "2026-12-16 18:00:00.000000",
 		"role_profile": "Helpdesk Admin",
 		"roles": [
 			{
@@ -48,6 +52,7 @@
 	{
 		"doctype": "Role Profile",
 		"name": "Raven Nutzer",
+		"modified": "2026-12-16 18:00:00.000000",
 		"role_profile": "Raven Nutzer",
 		"roles": [
 			{
@@ -58,6 +63,7 @@
 	{
 		"doctype": "Role Profile",
 		"name": "Raven Admin",
+		"modified": "2026-12-16 18:00:00.000000",
 		"role_profile": "Raven Admin",
 		"roles": [
 			{
@@ -71,6 +77,7 @@
 	{
 		"doctype": "Role Profile",
 		"name": "Nextcloud Nutzer",
+		"modified": "2026-12-16 18:00:00.000000",
 		"role_profile": "Nextcloud Nutzer",
 		"roles": [
 			{
@@ -81,6 +88,7 @@
 	{
 		"doctype": "Role Profile",
 		"name": "Nextcloud Admin",
+		"modified": "2026-12-16 18:00:00.000000",
 		"role_profile": "Nextcloud Admin",
 		"roles": [
 			{
@@ -91,6 +99,7 @@
 	{
 		"doctype": "Role Profile",
 		"name": "ERPNext User",
+		"modified": "2026-12-16 18:00:00.000000",
 		"role_profile": "ERPNext User",
 		"roles": [
 			{
@@ -110,6 +119,7 @@
 	{
 		"doctype": "Role Profile",
 		"name": "ERPNext Admin",
+		"modified": "2026-12-16 18:00:00.000000",
 		"role_profile": "ERPNext Admin",
 		"roles": [
 			{
@@ -141,6 +151,7 @@
 	{
 		"doctype": "Role Profile",
 		"name": "HR User",
+		"modified": "2026-12-16 18:00:00.000000",
 		"role_profile": "HR User",
 		"roles": [
 			{
@@ -151,6 +162,7 @@
 	{
 		"doctype": "Role Profile",
 		"name": "HR Admin",
+		"modified": "2026-12-16 18:00:00.000000",
 		"role_profile": "HR Admin",
 		"roles": [
 			{
@@ -164,6 +176,7 @@
 	{
 		"doctype": "Role Profile",
 		"name": "Company Admin",
+		"modified": "2026-12-16 18:00:00.000000",
 		"role_profile": "Company Admin",
 		"roles": [
 			{

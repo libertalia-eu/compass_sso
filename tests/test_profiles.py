@@ -25,6 +25,12 @@ class TestProfiles(unittest.TestCase):
 			roles = {row["role"] for row in profile["roles"]}
 			self.assertFalse(roles & {"System Manager", "Script Manager"}, profile["name"])
 
+	def test_every_fixture_has_a_modified_timestamp(self):
+		# without it, migrate re-imports the fixture each time; a Role Profile save then locks it for 3 hours
+		for path in FIXTURES.glob("*.json"):
+			for doc in json.loads(path.read_text()):
+				self.assertRegex(doc.get("modified") or "", r"^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d", f"{path.name}: {doc['name']}")
+
 	def test_profile_of_a_missing_app_is_not_usable(self):
 		profiles = {"CRM Admin": {"Sales User", "Sales Manager"}, "Helpdesk Admin": {"Agent", "Agent Manager"}, "Empty": set()}
 		self.assertEqual(usable_profiles(profiles, {"Sales User", "Sales Manager", "Raven User"}), {"CRM Admin", "Empty"})
