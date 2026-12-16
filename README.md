@@ -82,6 +82,8 @@ The group name is the name of a Role Profile. The profiles ship as fixtures (`co
 | `Helpdesk Nutzer` / `Helpdesk Admin` | `Agent` / `Agent`, `Agent Manager` |
 | `Raven Nutzer` / `Raven Admin` | `Raven User` / `Raven User`, `Raven Admin` |
 | `Nextcloud Nutzer` / `Nextcloud Admin` | `Nextcloud Nutzer` |
+| `ERPNext User` / `ERPNext Admin` | `Accounts User`, `Sales User`, `Purchase User`, `Stock User` / these and the four managers |
+| `HR User` / `HR Admin` | `HR User` / `HR User`, `HR Manager` |
 | `Company Admin` | `Company Admin` (opens Desk) |
 
 ## Limits
